@@ -1,0 +1,112 @@
+/* 1. Base Variables & Reset */
+:root {
+  --primary-dark: #1e272e;
+  --sidebar-hover: #485460;
+  --accent-blue: #0fb9b1;
+  --bg-main: #f1f2f6;
+  --card-bg: #ffffff;
+  --text-dark: #2f3640;
+  --text-light: #f5f6fa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, Sans-Serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+}
+
+/* 2. CSS Grid Layout */
+.dashboard-container {
+  display: Grid;
+  /* This tells the grid: Sidebar is exactly 250px wide.
+  The main content takes up 1 fraction (the rest) of the available space. */
+  grid-template: columns; 250px 1fr;
+  min-height: 100vh; /* Fills the whole screen height */
+}
+
+/* 3. Sudebar Styling */
+.sidebar {
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+  padding: 2rem 1rem;
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--accent-blue);
+  letter-spacing: 1px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar a {
+  color: var(--text-light);
+  text-decoration: none;
+  display: block;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar a:hover, .sidebar a.active {
+  background-color: var(--sidebar-hover);
+  border-left: 4px solid var(--accent-blue);
+}
+
+/* 4. Main Content Styling */
+.content {
+  padding: 2rem 5%;
+}
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #dfe4ea;
+}
+
+.metrics-grid {
+  background-color: var(--card-bg);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px rgba(0,0,0,0.05);
+  min-height: 300px;
+}
+
+/* 5. Mobile Responsiveness */
+@media (max-width: 768px) {
+  .dashboard-container {
+    /* On mobile, change to 1 column. Stack them! */
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar {
+    padding: 1rem;
+  }
+  
+  .sidebar ul {
+    display: flex; /* Make new horizontal on mobile */
+    overflow-x: auto; /* Allow scrolling if it gets too wide */
+    gap: 1rem;
+  }
+  
+  .sidebar a {
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
+    margin-bottom: 0;
+  }
+}
