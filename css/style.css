@@ -24,8 +24,8 @@ body {
 /* 2. CSS Grid Layout */
 .dashboard-container {
   display: Grid;
-  /* This tells the grid: Sidebar is exactly 250px wide.
-  The main content takes up 1 fraction (the rest) of the available space. */
+  /* This tells the grid: Sidebar is exactly 250px wide. */
+ /* The main content takes up 1 fraction (the rest) of the available space. */
   grid-template: columns; 250px 1fr;
   min-height: 100vh; /* Fills the whole screen height */
 }
@@ -78,13 +78,61 @@ body {
   padding-bottom: 1rem;
   border-bottom: 2px solid #dfe4ea;
 }
-
+/* Update the metrics-grid to use CSS Grid for the inner cards */
 .metrics-grid {
+  display: grid;
+  /* This creates responsive columns that automatically wrap on mobile */
+  grid-template-columns: repeat (auto-fit, minimax(280px, 1fr));
+  gap: 1.5rem;
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* New Styles for the Dynamic Cards */
+.article-card {
   background-color: var(--card-bg);
-  padding: 2rem;
+  padding: 1.5rem;
   border-radius: 8px;
-  box-shadow: 0 4px rgba(0,0,0,0.05);
-  min-height: 300px;
+  box-shadow: 0 4px 6px rgba (0, 0, 0, 0.05);
+  border-left: 4px solid var(--accent-blue);
+  display: flex;
+  flex-direction: column; /* Stacks the content vertically */
+}
+
+.article-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary-dark);
+  text-transform: capitalize;
+}
+
+.article-card p {
+  font-size: 0.9rem;
+  color: #576574;
+  margin-bottom: 1.5rem;
+  flex-grow: 1; /* Pushes the footer to the bottom */
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #dfe4ea;
+  padding-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--primary-dark);
+  font-weight: bold;
+}
+
+.action-btn {
+  background-color: var(--sidebar-hover);
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
 }
 
 /* 5. Mobile Responsiveness */

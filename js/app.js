@@ -20,12 +20,31 @@ async function fetchAuthorData() {
     // Mobile browsers don't always have easy-to-access dev tools/consoles
     // So, we will dump the raw JSON string directly onto your screen!
     // The <pre> tag preserves the space and line breaks of the JSON.
-    dataContainer.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+    // 1. Use .map() to loop over every item in the JSON array.
+    // For each 'article', we return a string of HTML using backticks!
+    const cardsHTML = data.map(function(article) {
+      return `
+      <div class="article-card">
+      <h3>${article.title}</h3>
+        
+        <p>${article.body.substring (0, 80) }...</p>
+        
+        <div class="card-footer">
+        <span>Article ID: ${article.id}</span>
+        <button class="action-btn">View Stats</button>
+        </div>
+        </div>
+        `;
+        }) .join(''); 
+        // 2. .join('') takes all the seperate HTML blocks and glue them into one massive string
+        
+        // 3. Inject the beautifully formatted HTML into the DOM
+        dataContainer.innerHTML = cardsHTML;
     
   } catch (error) {
     // If the internet is down or the API fails, this block runs
     console.error("Network Error:", error);
-    dataContainer.innerHTML = '<p style="color: red; font-weight: bold;">Debug Error: ${error.message}</p>';
+    dataContainer.innerHTML = `<p style="color: red; font-weight: bold;">Debug Error: ${error.message}</p>`;
   }
 }
 
