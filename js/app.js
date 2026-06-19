@@ -1,52 +1,63 @@
-// 1. Define the API endpoint (Using a public mock API to stimulate 5 articles)
-const API_URL = "https://jsonplaceholder.typicode.com/posts?_limit=5";
-
-// 2. Target the container where we will inject our data
+const API_URL = 'https://jsonplaceholder.typicode.com/posts?_limit=10'; // Upload to 10 for better searching!
 const dataContainer = document.getElementById('data-container');
+const searchInput = document.getElementById('search-input'); // Target the new search bar
 
-// 3. Create an asynchronous function
+// STATE MANAGEMENT: We create an empty global array to hold our data
+let allArticles = [];
+
+// FUNCTION 1: RENDER THE CARDS
+// We moved the .map() logic into its own function so we can reuse it!
+function renderCards(dataArray) {
+  // If the search yields no results, show a message
+  if (dataArray.length === 0) {
+    dataContainer.innerHTML = '<p style="grid-column: 1 / -1; text-align: center;">No articles match your search.</p>';
+    return;
+  }
+  
+  const cardsHTML = dataArray.map(function(article) {
+    return `
+    <div class="article-card">
+       <h3>${article.title.substring(0, 30)}...</h3>
+       <p>${article.body.substring(0, 80)}...</p>
+       <div class="card-footer">
+           <span>Article ID: ${article.id}</span>
+           <button class="action-btn">View Stats</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  dataContainer.innerHTML = cardsHTML;
+}
+
+// FUNCTION 2: FETCH THE DATA
 async function fetchAuthorData() {
   try {
-    // 'await' pauses this specific function until the network request finishes
     const response = await fetch(API_URL);
     
-    // Convert the raw network response into a usable JSON object
-    const data = await response.json();
+    // Save the fetched data to our global STATE variable
+    allArticles = await response.json();
     
-    // Console log for standard debugging
-    console.log("Data fetched successfully:", data);
-    
-    // FOR MOBILE TESTING
-    // Mobile browsers don't always have easy-to-access dev tools/consoles
-    // So, we will dump the raw JSON string directly onto your screen!
-    // The <pre> tag preserves the space and line breaks of the JSON.
-    // 1. Use .map() to loop over every item in the JSON array.
-    // For each 'article', we return a string of HTML using backticks!
-    const cardsHTML = data.map(function(article) {
-      return `
-      <div class="article-card">
-      <h3>${article.title}</h3>
-        
-        <p>${article.body.substring (0, 80) }...</p>
-        
-        <div class="card-footer">
-        <span>Article ID: ${article.id}</span>
-        <button class="action-btn">View Stats</button>
-        </div>
-        </div>
-        `;
-        }) .join(''); 
-        // 2. .join('') takes all the seperate HTML blocks and glue them into one massive string
-        
-        // 3. Inject the beautifully formatted HTML into the DOM
-        dataContainer.innerHTML = cardsHTML;
-    
+    // Call our render function using the global state
+    renderCards(allArticles);
   } catch (error) {
-    // If the internet is down or the API fails, this block runs
     console.error("Network Error:", error);
-    dataContainer.innerHTML = `<p style="color: red; font-weight: bold;">Debug Error: ${error.message}</p>`;
+    dataContainer.innerHTML = `<p style="color: red; font-weight: blod;">Debug Error: ${error.message}</p>`;
   }
 }
 
-// 4. Execute the function immediately when the file loads
+// FUNCTION 3: LISTEN FOR SEARCH INPUT
+// 'input' fires every single time a user types or deletes a letter
+searchInput.addEventListener('input', function(event) {
+  // Get what the user typed and make it lowercase
+  const searchTerm = event.target.value.toLowerCase();
+  
+  // Filter our global state. Keep the article if the title contains the search term.
+  const filteredArticles = allArticles.filter(function(article) {
+    return article.title.toLowerCase().includes(searchTerm);
+   });
+   // Re-render the screen using only the filtered array!
+   renderCards(filteredArticles);
+});
+
+// Kick off the application on load
 fetchAuthorData();

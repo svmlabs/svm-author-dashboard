@@ -74,10 +74,30 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap; /* Allows wrapping on mobile */
+  gap: 1rem;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
   border-bottom: 2px solid #dfe4ea;
 }
+
+/* Style the search input */
+.search-bar {
+  width: 100%; /* Takes full width on mobile */
+  max-width: 400px; /* Limits width on desktop */
+  padding: 0.8rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.search-bar:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px rgba(15, 185, 177, 0.2);
+}
+
 /* Update the metrics-grid to use CSS Grid for the inner cards */
 .metrics-grid {
   display: grid;
